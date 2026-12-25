@@ -567,3 +567,17 @@ footer {
 .ty-card small {
   color: var(--muted);
 }
+
+.ty-play {
+  display: block;
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #c8402a;
+  color: #fff;
+  text-decoration: none;
+}
+.ty-play strong { display: block; font-size: 1.5rem; }
+.ty-play span { display: block; }
+.ty-play:hover,
+.ty-play:focus-visible { background: #a93420; }
