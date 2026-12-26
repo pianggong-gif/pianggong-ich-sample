@@ -92,9 +92,10 @@ const say=()=>{const s=el('div','say');s.setAttribute('aria-live','polite');retu
 const meter=(x,n,c)=>{const w=el('div','mt'),b=el('div','bar'),f=el('i',c);f.style.width=n*10+'%';add(b,f);return add(w,el('span','',x),b,el('span','',n+'/10'))};
 const FL='<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#c8402a"><circle cx="30" cy="14" r="11"/><circle cx="45" cy="25" r="11"/><circle cx="39" cy="43" r="11"/><circle cx="21" cy="43" r="11"/><circle cx="15" cy="25" r="11"/></g><circle cx="30" cy="30" r="9" fill="#ffe28a"/></svg>';
 const flower=()=>{const f=el('span','fl');f.innerHTML=FL;return f};
+const PICK=()=>Date.now()<Date.parse('2027-01-02T12:00:00+08:00')?'第一批领取：1月2日（星期六）10点到12点，仙江村老三优选超市。当场抽查。':'下一批领取时间另行通知。';
 const OPEN=()=>Date.now()<Date.parse('2027-02-01T00:00:00+08:00');
 const bag=(s,c,a)=>{const b=el('img',c);b.src=s;b.alt=a;return b};const back=c=>bag(BAGB,c,'童谣包反面：毛毛走人家');
-const prize=()=>add(el('div','prize'),add(el('div','pr'),bag(FOLF,'bg','piangpiang文件夹正面'),el('span','','前 100 名小标兵：piangpiang文件夹一个')),add(el('div','pr'),back('bg'),el('span','','前 50 名标兵：“毛毛走人家”童谣包一个')),el('span','','两样都能得！2027年1月31日截止，发完为止。'));
+const prize=()=>add(el('div','prize'),add(el('div','pr'),bag(FOLF,'bg','piangpiang文件夹正面'),el('span','','前 100 名小标兵：piangpiang文件夹一个')),add(el('div','pr'),back('bg'),el('span','','前 50 名标兵：“毛毛走人家”童谣包一个')),el('span','','两样都能得！2027年1月31日截止，发完为止。'),el('span','',PICK()));
 function home(){const n=cnt(got),k=cnt(tau),al=el('div','album');
  T.forEach(t=>{const b=el('button','st'+(got[t.id]?' ok':'')),im=el('img');im.src=cover(t);im.alt='';add(b,im,el('b','',t.t),el('small','',tau[t.id]?'教会了':got[t.id]?'去当小老师':'去闯关'));if(tau[t.id])add(b,flower());b.onclick=()=>got[t.id]?teach(t):level(t);add(al,b)});
  const g1=el('button','big');add(g1,el('b','','听音找图'),el('span','','听一句，猜是哪一首'));g1.onclick=guess;
@@ -164,6 +165,6 @@ let ppl=4;function point(){const t=T.find(x=>x.id==='009'),ring=el('div','ring')
 function cert(top){const c=el('div','cert'),i=el('input'),row=el('div','row');i.placeholder='写上名字';i.setAttribute('aria-label','名字');i.maxLength=12;T.forEach(t=>{const g=el('img');g.src=cover(t);g.alt=t.t;add(row,g)});const d=new Date;
  const ws=[...new Set(T.map(t=>tau[t.id]))].filter(Boolean);
  add(c,i,el('p','',top?'会念十首平江话童谣，都教会了别人':'自己会念十首平江话童谣'),el('h1','',top?'童谣标兵':'童谣小标兵'),row,...(top?[el('p','','教过：'+ws.join('、'))]:[]),el('p','',`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`),el('p','','一副平江 · 童声平江'));
- scene(c,...(OPEN()?[top?add(el('div','bags'),bag(BAGF,'','童谣包正面：平江'),back('')):add(el('div','bags'),bag(FOLF,'','piangpiang文件夹正面'),bag(FOLB,'','piangpiang文件夹反面'))]:[]),add(el('p','mid'),document.createTextNode((OPEN()?(top?'前 50 名童谣标兵，发一个“毛毛走人家”童谣包！':'前 100 名童谣小标兵，发一个piangpiang文件夹！')+'请爸爸妈妈截图，私信发给张老师。2027年1月31日截止，发完为止。':'截个图，发给家里人看看！')+(top?'':'再当小老师，教会别人十首，就是童谣标兵'+(OPEN()?'，还能再得一个童谣包。':'。'))+'名字只写在这台手机的画面上，不会上传。')),...(top?[]:[add(el('div','mid'),go('去当小老师',home))]));ding(1)}
+ scene(c,...(OPEN()?[top?add(el('div','bags'),bag(BAGF,'','童谣包正面：平江'),back('')):add(el('div','bags'),bag(FOLF,'','piangpiang文件夹正面'),bag(FOLB,'','piangpiang文件夹反面'))]:[]),add(el('p','mid'),document.createTextNode((OPEN()?(top?'前 50 名童谣标兵，发一个“毛毛走人家”童谣包！':'前 100 名童谣小标兵，发一个piangpiang文件夹！')+'请爸爸妈妈截图，领取时出示。'+PICK()+'2027年1月31日截止，发完为止。':'截个图，发给家里人看看！')+(top?'':'再当小老师，教会别人十首，就是童谣标兵'+(OPEN()?'，还能再得一个童谣包。':'。'))+'名字只写在这台手机的画面上，不会上传。')),...(top?[]:[add(el('div','mid'),go('去当小老师',home))]));ding(1)}
 home();
 }</script></body></html>
