@@ -46,7 +46,7 @@ footer{background:var(--pale);padding:24px max(5vw,16px);font-size:16px}footer d
 </main>
 <footer><div>一副平江 · 第一辑 · 童声平江<br>朗读：张盛开 · 录音文件：PGTY_Kai_07_dienzu · PG_TY_009 · 译文为初译<br><span lang="ja">朗読：張盛開　わらべうた『一副平江』第1集「童声平江」　訳は仮訳です。</span></div></footer>
 <div id="bar"><button id="pp">播放<i lang="ja">再生</i></button><span id="now">点子点剥落</span><span id="tm">0:00</span></div>
-<audio id="au" preload="auto" src="audio.mp3"></audio>
+<audio id="au" preload="auto" src="audio.mp3?v=5"></audio>
 <script>{
 const D=[[0.32, 2.07, "点子点剥落", "dien3 zu3 dien3 boq loq", "点呀点", "ちょん、ちょん、ちょん", "Dip, dip, dip"], [2.86, 4.59, "点子点剥落，", "dien3 zu3 dien3 boq loq", "点呀点，", "ちょん、ちょん、ちょん、", "Dip, dip, dip,"], [4.65, 6.6, "蛇啧咬凳脚，", "sha2 zeq ngâq den5 zhoq", "蛇咬凳脚，", "蛇が腰掛けの脚をかむ。", "a snake bites the bench leg."], [7.05, 8.88, "谁人打屁，", "shy2 nin2 da3 pi5", "谁放了屁，", "おならをしたのはだれ？", "Who let out a fart?"], [9.17, 11.08, "烂肝烂肺，", "lân6 gôn1 lân6 fi5", "烂肝烂肺，", "肝もくさる、肺もくさる、", "Rotten liver, rotten lungs,"], [11.47, 13.89, "穿肠肚爆肚子蒂。", "chyân1 chong2 têu4 bao5 têu4 zu3 di5", "穿肠肚，爆肚脐。", "腸とおなかに穴があき、おへそがはじける。", "bowels and belly pierced, belly button burst!"]],$=i=>document.getElementById(i),au=$('au');
 let mode=0,one=-1,cur=-1,timer=0,waiting=false;
